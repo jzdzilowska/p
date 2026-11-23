@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import { profile, about, now, experience, education } from './data'
+import { profile, about, now, experience, education, sideWork } from './data'
 import Favorites from './Favorites'
 import LoadingScreen from './LoadingScreen'
 import WorldClock from './WorldClock'
@@ -8,7 +8,6 @@ import CustomCursor from './CustomCursor'
 import AmbientAscii from './AmbientAscii'
 import DefinitionTerm from './DefinitionTerm'
 import HoverImage from './HoverImage'
-import LoadingDots from './LoadingDots'
 import ScrollHome from './ScrollHome'
 import ExperienceEntry from './ExperienceEntry'
 import Writing from './Writing'
@@ -95,15 +94,15 @@ function ExperienceView() {
 
 function ProjectsView() {
   return (
-    <section className="about-copy" aria-label="About">
-      <p>
-        Check the{' '}
-        <a href={profile.github} target="_blank" rel="noreferrer">
-          GitHub
-        </a>{' '}
-        for now. To be attached
-        <LoadingDots />
-      </p>
+    <section className="about-copy" aria-label="Side work">
+      {sideWork.map((item) => (
+        <p key={item.name}>
+          <a href={item.href} target="_blank" rel="noreferrer">
+            {item.name}
+          </a>{' '}
+          ({item.date})
+        </p>
+      ))}
     </section>
   )
 }

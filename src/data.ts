@@ -211,3 +211,12 @@ export const projects = [
     stack: 'Python, TensorFlow, Keras, OpenCV',
   },
 ]
+
+// Side Work: one line each, "Name (MM/YY)"
+export const sideWork = [
+  {
+    name: "Whenever you're ready",
+    href: 'https://jzdzilowska.github.io/whenever-youre-ready/',
+    date: '11/26',
+  },
+]
