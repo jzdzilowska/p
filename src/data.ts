@@ -212,8 +212,14 @@ export const projects = [
   },
 ]
 
-// Side Work: one line each, "Name (MM/YY)"
+// Side Work: one line each, "Name (MM/YY)". An href starting with "/#/"
+// opens a page on this site; anything else opens in a new tab.
 export const sideWork = [
+  {
+    name: 'Valuing GPU Collateral from Open Rental Data',
+    href: '/#/projects/gpuindex',
+    date: '12/26',
+  },
   {
     name: "Whenever you're ready",
     href: 'https://jzdzilowska.github.io/whenever-youre-ready/',

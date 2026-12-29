@@ -11,10 +11,17 @@ import HoverImage from './HoverImage'
 import ScrollHome from './ScrollHome'
 import ExperienceEntry from './ExperienceEntry'
 import Writing from './Writing'
+import ProjectPost from './ProjectPost'
+import gpuindexPost from './posts/gpuindex.md?raw'
 import { lenis } from './lib/smoothScroll'
 import { viewFromHash, type View } from './routes'
 
-type NavigationView = Exclude<View, 'writing'>
+type NavigationView = Exclude<View, 'writing' | 'gpuindex'>
+
+// Pages that live under a nav section, so that section stays highlighted.
+const parentView: Partial<Record<View, NavigationView>> = {
+  gpuindex: 'projects',
+}
 
 const navigation: { id: NavigationView; label: string }[] = [
   { id: 'about', label: 'About' },
@@ -97,9 +104,13 @@ function ProjectsView() {
     <section className="about-copy" aria-label="Side work">
       {sideWork.map((item) => (
         <p key={item.name}>
-          <a href={item.href} target="_blank" rel="noreferrer">
-            {item.name}
-          </a>{' '}
+          {item.href.startsWith('/#/') ? (
+            <a href={item.href}>{item.name}</a>
+          ) : (
+            <a href={item.href} target="_blank" rel="noreferrer">
+              {item.name}
+            </a>
+          )}{' '}
           ({item.date})
         </p>
       ))}
@@ -191,28 +202,32 @@ function App() {
         </header>
 
         <nav className="nav" aria-label="Portfolio">
-          {navigation.map((item) => (
-            <button
-              type="button"
-              className={`nav-link${activeView === item.id ? ' is-active' : ''}`}
-              aria-current={activeView === item.id ? 'page' : undefined}
-              onClick={() => {
-                if (item.id === 'about') {
-                  window.history.pushState(
-                    null,
-                    '',
-                    `${window.location.pathname}${window.location.search}`,
-                  )
-                  setActiveView('about')
-                } else {
-                  window.location.hash = `/${item.id}`
-                }
-              }}
-              key={item.id}
-            >
-              {item.label}
-            </button>
-          ))}
+          {navigation.map((item) => {
+            const isActive =
+              activeView === item.id || parentView[activeView] === item.id
+            return (
+              <button
+                type="button"
+                className={`nav-link${isActive ? ' is-active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={() => {
+                  if (item.id === 'about') {
+                    window.history.pushState(
+                      null,
+                      '',
+                      `${window.location.pathname}${window.location.search}`,
+                    )
+                    setActiveView('about')
+                  } else {
+                    window.location.hash = `/${item.id}`
+                  }
+                }}
+                key={item.id}
+              >
+                {item.label}
+              </button>
+            )
+          })}
         </nav>
 
         <main className="view-panel">
@@ -221,6 +236,9 @@ function App() {
           {activeView === 'projects' && <ProjectsView />}
           {activeView === 'favorites' && <Favorites />}
           {activeView === 'writing' && <Writing />}
+          {activeView === 'gpuindex' && (
+            <ProjectPost source={gpuindexPost} label="Valuing GPU Collateral from Open Rental Data" />
+          )}
         </main>
 
         <footer className="footer">
